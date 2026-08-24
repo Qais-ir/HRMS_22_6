@@ -90,6 +90,13 @@
                         <td>{{employee.salary | currency:'USD'}}</td>
                         <td>{{employee.departmentName}}</td>
                         <td>{{employee.managerName}}</td>
+                        <td>
+                            <button
+                            data-bs-toggle="modal" data-bs-target="#saveEmployeeModal"
+                             type="button" class="btn btn-outline-success" (click)="loadEmployeeForm(employee.id)">
+                                <i class="bi bi-pencil-fill"></i>
+                            </button>
+                        </td>
                     </tr>
                     }
                 </tbody>
@@ -153,6 +160,14 @@
                                 id="phoneNumber"
                                 formControlName="phoneNumber"
                                 placeholder="Phone Number">
+                        </div>
+
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <label for="salary" class="form-label"> Salary</label>
+                            <input type="number" class="form-control"
+                                id="salary"
+                                formControlName="salary"
+                                placeholder="Salary">
                         </div>
 
                         <div class="col-lg-4 col-md-4 col-sm-12">
@@ -221,9 +236,9 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary"
+                <button type="button" class="btn btn-secondary" id="closeModal" #closeModal
                     data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary">Save
+                <button type="button" class="btn btn-primary" [disabled]="employeeForm.invalid" (click)="saveEmployee()">Save
                     changes</button>
             </div>
         </div>

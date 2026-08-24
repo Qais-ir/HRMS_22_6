@@ -1,15 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { Employee } from '../../interfaces/employee.interface';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { first } from 'rxjs';
+import { first, last } from 'rxjs';
+import { isActive } from '@angular/router';
 @Component({
   selector: 'app-employees',
   imports: [CommonModule, ReactiveFormsModule],
+  providers: [DatePipe],
   templateUrl: './employees.component.html',
   styleUrl: './employees.component.css',
 })
 export class EmployeesComponent {
+
+  constructor(private _datePipe : DatePipe){
+
+  }
+
+  // documnet.getElementById("closeModal")
+  @ViewChild ('closeModal') closeModal : ElementRef | undefined;
 
   employeesTableColumns: string[] = [
     "Name",
@@ -89,8 +98,92 @@ export class EmployeesComponent {
     {id: null, name: "Select Manager"},
     {id: 1, name: "Emp 1"},
     {id: 2, name: "Emp 2"}
-  ]
+  ];
 
+
+  saveEmployee(){
+
+    // Add Employee
+    if(!this.employeeForm.value.id){
+          let emp : Employee = {
+          id: (this.employees[this.employees.length - 1]?.id ?? 0) + 1,
+          firstName: this.employeeForm.value.firstName,
+          lastName: this.employeeForm.value.lastName,
+          email: this.employeeForm.value.email,
+          birthDate: this.employeeForm.value.birthDate,
+          salary: this.employeeForm.value.salary,
+          phoneNumber: this.employeeForm.value.phoneNumber,
+          startDate: this.employeeForm.value.startDate,
+          endDate: this.employeeForm.value.endDate,
+          departmentId: this.employeeForm.value.departmentId,
+          departmentName: this.departments.find(x => x.id == this.employeeForm.value.departmentId)?.name,
+          managerId: this.employeeForm.value.managerId,
+          managerName: this.managers.find(x => x.id == this.employeeForm.value.managerId)?.name,
+          positionId: this.employeeForm.value.positionId,
+          positionName: this.positions.find(x => x.id == this.employeeForm.value.positionId)?.name,
+          isActive: this.employeeForm.value.isActive
+
+        };
+
+        this.employees.push(emp);
+
+        this.closeModal?.nativeElement.click();
+        this.resetForm();
+    }
+    // Update employee
+    else{
+      let index = this.employees.findIndex(x => x.id == this.employeeForm.value.id); // return employee index
+      this.employees[index].firstName = this.employeeForm.value.firstName;
+      this.employees[index].lastName = this.employeeForm.value.lastName;
+      this.employees[index].email = this.employeeForm.value.email;
+      this.employees[index].birthDate = this.employeeForm.value.birthDate;
+      this.employees[index].salary = this.employeeForm.value.salary;
+      this.employees[index].phoneNumber = this.employeeForm.value.phoneNumber;
+      this.employees[index].startDate = this.employeeForm.value.startDate;
+      this.employees[index].endDate = this.employeeForm.value.endDate;
+      this.employees[index].departmentId = this.employeeForm.value.departmentId;
+      this.employees[index].departmentName = this.departments.find(x => x.id == this.employeeForm.value.departmentId)?.name;
+      this.employees[index].managerId = this.employeeForm.value.managerId;
+      this.employees[index].managerName = this.managers.find(x => x.id == this.employeeForm.value.managerId)?.name;
+      this.employees[index].positionId = this.employeeForm.value.positionId;
+      this.employees[index].positionName = this.positions.find(x => x.id == this.employeeForm.value.positionId)?.name;
+      this.employees[index].isActive = this.employeeForm.value.isActive;
+
+      this.closeModal?.nativeElement.click();
+      this.resetForm();
+
+    }
+
+  }
+
+  resetForm(){
+    this.employeeForm.reset({
+      isActive: false
+    })
+  }
+
+  loadEmployeeForm(id: number){
+    let employee = this.employees.find(x => x.id == id);
+
+    if(employee){
+      this.employeeForm.patchValue({
+        id: employee.id,
+        firstName: employee.firstName,
+        lastName: employee.lastName,
+        email: employee.email,
+        birthDate: this._datePipe.transform(employee.birthDate, 'yyyy-MM-dd'), // yyyy-MM-dd
+        salary: employee.salary,
+        isActive: employee.isActive,
+        startDate: this._datePipe.transform(employee.startDate, 'yyyy-MM-dd'),
+        endDate: this._datePipe.transform(employee.endDate, 'yyyy-MM-dd'),
+        positionId: employee.positionId,
+        departmentId: employee.departmentId,
+        managerId: employee.managerId,
+        phoneNumber: employee.phoneNumber
+      })
+    }
+
+  }
 
 }
 

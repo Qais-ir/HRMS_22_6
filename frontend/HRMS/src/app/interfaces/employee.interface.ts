@@ -2,8 +2,8 @@ export interface Employee{
   id : number;
   firstName: string;
   lastName: string;
-  positionId: number;
-  positionName: string;
+  positionId ?: number;
+  positionName ?: string;
   birthDate: Date;
   startDate: Date;
   endDate ?: Date;
