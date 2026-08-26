@@ -3,9 +3,10 @@ import { Employee } from '../../interfaces/employee.interface';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { ConfirmationDialogComponent } from '../../shared-components/confirmation-dialog/confirmation-dialog.component';
 @Component({
   selector: 'app-employees',
-  imports: [CommonModule, ReactiveFormsModule, NgxPaginationModule],
+  imports: [CommonModule, ReactiveFormsModule, NgxPaginationModule, ConfirmationDialogComponent],
   providers: [DatePipe],
   templateUrl: './employees.component.html',
   styleUrl: './employees.component.css',
@@ -20,6 +21,12 @@ export class EmployeesComponent {
   @ViewChild ('closeModal') closeModal : ElementRef | undefined;
 
   paginationConfig = {itemsPerPage: 5, currentPage: 1};
+
+  showConfirmationDialog : boolean = false;
+  employeeIdToBeDeleted: number | null = null;
+
+  deleteDialogTitle : string = "Employee Delete Confirmation";
+  deleteDialogBody : string = "Are you sure you want to delete this employee?";
 
   employeesTableColumns: string[] = [
     "Name",
@@ -274,6 +281,15 @@ export class EmployeesComponent {
   
   changePage(pageNumber : number){
     this.paginationConfig.currentPage = pageNumber;
+  }
+
+  showConfirmDialog(empId:number){
+    this.employeeIdToBeDeleted = empId;
+    this.showConfirmationDialog = true;
+  }
+
+  confirmEmployeeDelete(confirm : boolean){
+    debugger;
   }
 }
 
