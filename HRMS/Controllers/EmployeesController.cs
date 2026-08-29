@@ -1,5 +1,7 @@
 ﻿using HRMS.DbContexts;
 using HRMS.Dtos.Employees;
+using HRMS.Dtos.Shared;
+using HRMS.Enums;
 using HRMS.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -10,7 +12,7 @@ using System.Security.Claims;
 namespace HRMS.Controllers
 {
     // Data Annotations : Extra Informations
-    [Authorize]
+    //[Authorize]
     [Route("api/[controller]")] // api/Employees
     [ApiController]
     public class EmployeesController : ControllerBase
@@ -54,6 +56,8 @@ namespace HRMS.Controllers
                            {
                                Id = emp.Id,
                                Name = emp.FirstName + " " + emp.LastName,
+                               FirstName= emp.FirstName,
+                               LastName= emp.LastName,
                                PositionId = emp.PositionId,
                                PositionName = position.Name,
                                BirthDate = emp.BirthDate,
@@ -70,10 +74,10 @@ namespace HRMS.Controllers
                                UserId = emp.UserId
                            };
 
-                if (role?.ToUpper() != "ADMIN" && role?.ToUpper() != "HR")
-                {
-                    data = data.Where(x => x.UserId == long.Parse(userId));
-                }
+                //if (role?.ToUpper() != "ADMIN" && role?.ToUpper() != "HR")
+                //{
+                //    data = data.Where(x => x.UserId == long.Parse(userId));
+                //}
 
                 return Ok(data);
             }
@@ -155,7 +159,7 @@ namespace HRMS.Controllers
 
 
         // Request => Body, Query Parameters
-        [Authorize(Roles = "HR,Admin")]
+        //[Authorize(Roles = "HR,Admin")]
         [HttpPost]
         public IActionResult Add(SaveEmployeeDto employeeDto)
         {
@@ -210,7 +214,7 @@ namespace HRMS.Controllers
         }
 
         // Request => Body, Query Parameters
-        [Authorize(Roles = "HR,Admin")]
+        //[Authorize(Roles = "HR,Admin")]
         [HttpPut("{id:long}")] // Resource Update
         //[HttpPatch] // Resource Update
         public IActionResult Update(long id, [FromBody] SaveEmployeeDto employeeDto)
@@ -255,7 +259,7 @@ namespace HRMS.Controllers
 
         }
 
-        [Authorize(Roles = "HR,Admin")]
+        //[Authorize(Roles = "HR,Admin")]
         [HttpDelete("{id:long}")]
         public IActionResult Delete(long id)
         {
@@ -278,8 +282,36 @@ namespace HRMS.Controllers
 
         }
 
+        [HttpGet("managers")]
+        public IActionResult GetManagers([FromQuery] long? empId)
+        {
+            try
+            {
+                var data = from emp in _dbContext.Employees
+                           from lookup in _dbContext.Lookups.Where(x => x.Id == emp.PositionId)
+                           where
+                           lookup.MajorCode == (int)LookupMajorCodes.EmployeePositions &&//0 &&
+                           lookup.MinorCode == (int)PositionsMinorCodes.Manager &&
+                           emp.IsActive &&
+                           emp.Id != empId
+                           select new ListDto
+                           {
+                               Id = emp.Id,
+                               Name = emp.FirstName + " " + emp.LastName,
+                           };
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new Exception(ex.Message));
+            }
+        }
+
 
     }
+
+
 }
 
 // Query Parameter => [FromQuery]

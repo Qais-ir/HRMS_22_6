@@ -1,6 +1,7 @@
 ﻿using HRMS.DbContexts;
 using HRMS.Dtos.Departments;
 using HRMS.Dtos.Employees;
+using HRMS.Dtos.Shared;
 using HRMS.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -61,7 +62,7 @@ namespace HRMS.Controllers
             return Ok(department);
         }
 
-        [Authorize(Roles = "Admin,HR")] // 403
+        //[Authorize(Roles = "Admin,HR")] // 403
         [HttpPost]
         public IActionResult Add([FromBody] SaveDepartmentDto departmentDto)
         {
@@ -125,6 +126,25 @@ namespace HRMS.Controllers
             _dbContext.Departments.Remove(department);
             _dbContext.SaveChanges();
             return Ok();
+        }
+
+        [HttpGet("list")]
+        public IActionResult GetDepartmentList()
+        {
+            try
+            {
+                var data = _dbContext.Departments.Select(x => new ListDto
+                {
+                    Id = x.Id,
+                    Name = x.Name
+                });
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new Exception(ex.Message));
+            }
         }
     }
 }

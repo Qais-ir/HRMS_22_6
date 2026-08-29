@@ -35,6 +35,18 @@ namespace HRMS
                 };
             });
 
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAngular", builder =>
+                {
+                    //builder.AllowAnyOrigin()
+                    builder.WithOrigins("http://localhost:4200")
+                    .AllowAnyHeader()
+                    .AllowAnyMethod();
+                });
+            });
+
+
             // Container : Depndencey Injuction
             builder.Services.AddDbContext<HRMSContext>(options => 
                 options.UseSqlServer(builder.Configuration.GetConnectionString("HRMSContext"))
@@ -51,12 +63,11 @@ namespace HRMS
                 app.UseSwaggerUI();
             }
 
-            // MiddleWare
+            // MiddleWares
             app.UseHttpsRedirection();
-
             app.UseAuthentication();
             app.UseAuthorization();
-
+            app.UseCors("AllowAngular");
 
             app.MapControllers();
 
