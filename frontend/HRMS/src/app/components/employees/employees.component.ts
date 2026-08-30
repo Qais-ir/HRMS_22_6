@@ -144,12 +144,10 @@ export class EmployeesComponent {
   }
 
   loadEmployees(){
-    //this.employees = [];
     this._httpEmployees.getByCriteria().subscribe({
-      next: (res : any) => {// successful
+      next: (res : any) => {
         if(res?.length > 0){
-
-          res.forEach((x : any) => {
+          this.employees = res.map((x : any) => {
             let employee : Employee = {
               id: x.id,
               firstName : x.firstName,
@@ -168,11 +166,11 @@ export class EmployeesComponent {
               userId: x.userId,
               email: x.email,
               salary: x.salary
-            }
-
-            this.employees.push(employee);
+            };
+            return employee;
           });
-
+        } else {
+          this.employees = [];
         }
       },
       error: err => { // Failed
