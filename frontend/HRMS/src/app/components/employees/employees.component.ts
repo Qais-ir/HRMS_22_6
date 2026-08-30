@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Employee } from '../../interfaces/employee.interface';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -17,14 +17,19 @@ import { LookupMajorCodes } from '../../enums/lookup-enums';
   templateUrl: './employees.component.html',
   styleUrl: './employees.component.css',
 })
-export class EmployeesComponent {
+export class EmployeesComponent implements OnInit {
 
-  constructor(private _datePipe : DatePipe,
+  constructor(
+    private _datePipe : DatePipe,
     private _httpEmployees : HttpEmployeesService,
     private _httpDepartments : HttpDepartmentsService,
     private _httpLookups : HttpLookupsService
   ){
 
+  }
+
+  ngOnInit(): void {
+    this.loadEmployees();
   }
 
   // documnet.getElementById("closeModal")
@@ -83,7 +88,6 @@ export class EmployeesComponent {
   }
 
   loadManagersList(empId?: number){
-
     this.managers = [
       {id : null, name: "Select Manager"}
     ];
@@ -91,10 +95,8 @@ export class EmployeesComponent {
     this._httpEmployees.getManagers(empId).subscribe({
       next: (res : any) => {
         if(res?.length > 0){
-          res.forEach((x: any) => {
-            let manager : List = {id: x.id, name: x.name};
-            this.managers.push(manager);
-          })
+          const items = res.map((x: any) => ({ id: x.id, name: x.name }));
+          this.managers = [{ id: null, name: "Select Manager" }, ...items];
         }
       },
       error: err => {
@@ -111,10 +113,8 @@ export class EmployeesComponent {
     this._httpDepartments.getDepartmentsList().subscribe({
       next: (res : any) => {
         if(res?.length > 0){
-          res.forEach((x: any) => {
-            let department : List = {id: x.id, name: x.name};
-            this.departments.push(department);
-          })
+          const items = res.map((x: any) => ({ id: x.id, name: x.name }));
+          this.departments = [{ id: null, name: "Select Department" }, ...items];
         }
       },
       error: err => {
@@ -131,10 +131,8 @@ export class EmployeesComponent {
     this._httpLookups.getByMajorCode(LookupMajorCodes.EmployeePositions).subscribe({
       next: (res : any) => {
         if(res?.length > 0){
-          res.forEach((x: any) => {
-            let position : List = {id: x.id, name: x.name};
-            this.positions.push(position);
-          })
+          const items = res.map((x: any) => ({ id: x.id, name: x.name }));
+          this.positions = [{ id: null, name: "Select Poistion" }, ...items];
         }
       },
       error: err => {
@@ -184,7 +182,7 @@ export class EmployeesComponent {
 
     // Add Employee
     if(!this.employeeForm.value.id){
-          let emp : Employee = {
+        let emp : Employee = {
           id: (this.employees[this.employees.length - 1]?.id ?? 0) + 1,
           firstName: this.employeeForm.value.firstName,
           lastName: this.employeeForm.value.lastName,
@@ -201,36 +199,42 @@ export class EmployeesComponent {
           positionId: this.employeeForm.value.positionId,
           positionName: this.positions.find(x => x.id == this.employeeForm.value.positionId)?.name,
           isActive: this.employeeForm.value.isActive
-
         };
 
-        this.employees.push(emp);
+        this.employees = [...this.employees, emp];
 
         this.closeModal?.nativeElement.click();
         this.resetForm();
     }
     // Update employee
     else{
-      let index = this.employees.findIndex(x => x.id == this.employeeForm.value.id); // return employee index
-      this.employees[index].firstName = this.employeeForm.value.firstName;
-      this.employees[index].lastName = this.employeeForm.value.lastName;
-      this.employees[index].email = this.employeeForm.value.email;
-      this.employees[index].birthDate = this.employeeForm.value.birthDate;
-      this.employees[index].salary = this.employeeForm.value.salary;
-      this.employees[index].phoneNumber = this.employeeForm.value.phoneNumber;
-      this.employees[index].startDate = this.employeeForm.value.startDate;
-      this.employees[index].endDate = this.employeeForm.value.endDate;
-      this.employees[index].departmentId = this.employeeForm.value.departmentId;
-      this.employees[index].departmentName = this.departments.find(x => x.id == this.employeeForm.value.departmentId)?.name;
-      this.employees[index].managerId = this.employeeForm.value.managerId;
-      this.employees[index].managerName = this.managers.find(x => x.id == this.employeeForm.value.managerId)?.name;
-      this.employees[index].positionId = this.employeeForm.value.positionId;
-      this.employees[index].positionName = this.positions.find(x => x.id == this.employeeForm.value.positionId)?.name;
-      this.employees[index].isActive = this.employeeForm.value.isActive;
+      const currentId = this.employeeForm.value.id;
+      this.employees = this.employees.map(emp => {
+        if (emp.id === currentId) {
+          return {
+            ...emp,
+            firstName: this.employeeForm.value.firstName,
+            lastName: this.employeeForm.value.lastName,
+            email: this.employeeForm.value.email,
+            birthDate: this.employeeForm.value.birthDate,
+            salary: this.employeeForm.value.salary,
+            phoneNumber: this.employeeForm.value.phoneNumber,
+            startDate: this.employeeForm.value.startDate,
+            endDate: this.employeeForm.value.endDate,
+            departmentId: this.employeeForm.value.departmentId,
+            departmentName: this.departments.find(x => x.id == this.employeeForm.value.departmentId)?.name,
+            managerId: this.employeeForm.value.managerId,
+            managerName: this.managers.find(x => x.id == this.employeeForm.value.managerId)?.name,
+            positionId: this.employeeForm.value.positionId,
+            positionName: this.positions.find(x => x.id == this.employeeForm.value.positionId)?.name,
+            isActive: this.employeeForm.value.isActive
+          };
+        }
+        return emp;
+      });
 
       this.closeModal?.nativeElement.click();
       this.resetForm();
-
     }
 
   }
@@ -265,13 +269,9 @@ export class EmployeesComponent {
   }
 
   removeEmployee(){
-    //this.employees = this.employees.filter(x => x.id != id);
-
     if(this.employeeIdToBeDeleted){
-      let index = this.employees.findIndex(x => x.id == this.employeeIdToBeDeleted);
-      this.employees.splice(index, 1);
+      this.employees = this.employees.filter(x => x.id !== this.employeeIdToBeDeleted);
     }
-
   }
   
   changePage(pageNumber : number){
