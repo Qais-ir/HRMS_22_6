@@ -10,39 +10,45 @@
         </div>
 
         <div class="card-body">
-            <div class="row">
-                <!-- 12 Col -->
-                <!-- <div class="col-3" style="background-color: green; height: 1rem;"></div>
-                 <div class="col-3" style="background-color: red; height: 1rem;"></div>
-                 <div class="col-3" style="background-color: blue; height: 1rem;"></div>
-                 <div class="col-3" style="background-color: yellow; height: 1rem;"></div> -->
-                <div class="col-lg-4 col-md-4 col-sm-12">
-                    <label for="employeeName"
-                        class="form-label">Employee Name</label>
-                    <input type="text" class="form-control"
-                        id="employeeName"
-                        placeholder="Name">
-                </div>
+            <form [formGroup]="searchForm"> 
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-12">
+                        <label for="employeeName"
+                            class="form-label">Employee Name</label>
+                        <input type="text" class="form-control" formControlName="name"
+                            id="employeeName"
+                            placeholder="Name">
+                    </div>
 
-                <div class="col-lg-4 col-md-4 col-sm-12">
-                    <label for="employeePosition"
-                        class="form-label">Employee Position</label>
-                    <input type="text" class="form-control"
-                        id="employeePosition"
-                        placeholder="Position">
-                </div>
+                    <div class="col-lg-4 col-md-4 col-sm-12">
+                        <label for="employeePosition"
+                            class="form-label">Employee Position</label>
 
-                <div class="col-lg-4 col-md-4 col-sm-12">
-                    <label for="status"
-                        class="form-label">Status</label>
-                    <input type="text" class="form-control"
-                        id="status"
-                        placeholder="Status">
+                            <select id="employeePosition" class="form-select"
+                                formControlName="positionId">
+                                @for(item of positions; track item.id){
+                                <option [ngValue]="item.id">{{item.name}}</option>
+                                }
+                            </select>
+                        
+                    </div>
+
+                    <div class="col-lg-4 col-md-4 col-sm-12">
+                        <label for="status"
+                            class="form-label">Status</label>
+                         <select id="status" class="form-select"
+                                formControlName="isActive">
+                                @for(item of employeeStatus; track item.value){
+                                <option [ngValue]="item.value">{{item.name}}</option>
+                                }
+                        </select>
+                    </div>
                 </div>
-            </div>
+            </form>
 
             <div class="mt-2 text-end">
-                <button type="button" class="btn btn-outline-secondary" (click)="loadEmployees()">
+                <button type="button" class="btn btn-outline-secondary"
+                    (click)="loadEmployees()">
                     <i class="bi bi-search"></i>
                     Search
                 </button>
@@ -54,7 +60,8 @@
         <div class="card-header card-table-header">
             <h5>Employees</h5>
             <div>
-                <button type="button" class="btn btn-outline-secondary" (click)="loadSaveDialog()"
+                <button type="button" class="btn btn-outline-secondary"
+                    (click)="loadSaveDialog()"
                     data-bs-toggle="modal" data-bs-target="#saveEmployeeModal">
                     <i class="bi bi-person-fill-add"></i>
                     Add Employee
@@ -73,7 +80,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @for(employee of employees | paginate: paginationConfig; track employee.id){
+                    @for(employee of employees | paginate: paginationConfig;
+                    track employee.id){
                     <tr>
                         <td>{{employee.firstName}} {{employee.lastName}}</td>
                         <td>{{employee.positionName}}</td>
@@ -92,13 +100,17 @@
                         <td>{{employee.managerName}}</td>
                         <td>
                             <button
-                            data-bs-toggle="modal" data-bs-target="#saveEmployeeModal"
-                             type="button" class="btn btn-outline-success" (click)="loadEmployeeForm(employee.id)">
+                                data-bs-toggle="modal"
+                                data-bs-target="#saveEmployeeModal"
+                                type="button" class="btn btn-outline-success"
+                                (click)="loadEmployeeForm(employee.id)">
                                 <i class="bi bi-pencil-fill"></i>
                             </button>
 
-                            <button type="button" class="btn btn-outline-danger ms-2" (click)="showConfirmDialog(employee.id)">
-                                    <i class="bi bi-trash3-fill"></i>
+                            <button type="button"
+                                class="btn btn-outline-danger ms-2"
+                                (click)="showConfirmDialog(employee.id)">
+                                <i class="bi bi-trash3-fill"></i>
                             </button>
                         </td>
                     </tr>
@@ -107,7 +119,7 @@
             </table>
 
             <pagination-controls (pageChange)="changePage($event)"
-            class="text-end mt-2"></pagination-controls>
+                class="text-end mt-2"></pagination-controls>
         </div>
     </div>
 
@@ -170,7 +182,8 @@
                         </div>
 
                         <div class="col-lg-4 col-md-4 col-sm-12">
-                            <label for="salary" class="form-label"> Salary</label>
+                            <label for="salary" class="form-label">
+                                Salary</label>
                             <input type="number" class="form-control"
                                 id="salary"
                                 formControlName="salary"
@@ -200,7 +213,7 @@
                             <select id="department" class="form-select"
                                 formControlName="departmentId">
                                 @for(item of departments; track item.id){
-                                <option [value]="item.id">{{item.name}}</option>
+                                <option [ngValue]="item.id">{{item.name}}</option>
                                 }
                             </select>
                         </div>
@@ -211,7 +224,7 @@
                             <select id="position" class="form-select"
                                 formControlName="positionId">
                                 @for(item of positions; track item.id){
-                                <option [value]="item.id">{{item.name}}</option>
+                                <option [ngValue]="item.id">{{item.name}}</option>
                                 }
                             </select>
                         </div>
@@ -222,7 +235,7 @@
                             <select id="manager" class="form-select"
                                 formControlName="managerId">
                                 @for(item of managers; track item.id){
-                                <option [value]="item.id">{{item.name}}</option>
+                                <option [ngValue]="item.id">{{item.name}}</option>
                                 }
                             </select>
                         </div>
@@ -243,17 +256,20 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" id="closeModal" #closeModal
+                <button type="button" class="btn btn-secondary" id="closeModal"
+                    #closeModal
                     data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary" [disabled]="employeeForm.invalid" (click)="saveEmployee()">Save
+                <button type="button" class="btn btn-primary"
+                    [disabled]="employeeForm.invalid"
+                    (click)="saveEmployee()">Save
                     changes</button>
             </div>
         </div>
     </div>
 </div>
 
-
 @if(showConfirmationDialog){
-    <app-confirmation-dialog [title]="deleteDialogTitle"
-    [body]="deleteDialogBody" (confirm)="confirmEmployeeDelete($event)"></app-confirmation-dialog>
+<app-confirmation-dialog [title]="deleteDialogTitle"
+    [body]="deleteDialogBody"
+    (confirm)="confirmEmployeeDelete($event)"></app-confirmation-dialog>
 }

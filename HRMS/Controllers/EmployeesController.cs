@@ -49,7 +49,8 @@ namespace HRMS.Controllers
                            from position in _dbContext.Lookups.Where(x => x.Id == emp.PositionId).DefaultIfEmpty()
 
                            where (searchEmployeeDto.PositionId == null || emp.PositionId == searchEmployeeDto.PositionId) &&
-                           (searchEmployeeDto.Name == null || emp.FirstName.ToUpper().Contains(searchEmployeeDto.Name.ToUpper()))
+                           (searchEmployeeDto.Name == null || emp.FirstName.ToUpper().Contains(searchEmployeeDto.Name.ToUpper())) &&
+                           (searchEmployeeDto.IsActive == null || emp.IsActive == searchEmployeeDto.IsActive)
 
                            orderby emp.Id descending
                            select new EmployeeDto
@@ -117,6 +118,8 @@ namespace HRMS.Controllers
                 {
                     Id = x.Id,
                     Name = x.FirstName + " " + x.LastName,
+                    FirstName = x.FirstName,
+                    LastName = x.LastName,
                     PositionId = x.PositionId,
                     PositionName = x.Lookup.Name,
                     BirthDate = x.BirthDate,
