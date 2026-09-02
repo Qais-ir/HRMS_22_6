@@ -28,8 +28,16 @@ export class EmployeesComponent {
     private _httpLookups: HttpLookupsService,
     private _cdr: ChangeDetectorRef
   ) {
+  }
+
+  ngOnInit(){
+   // debugger;
     this.loadPositionsList();
     this.loadEmployees();
+  }
+
+  ngAfterViewInit(){
+    //debugger;
   }
 
   // documnet.getElementById("closeModal")
@@ -326,6 +334,17 @@ export class EmployeesComponent {
   showConfirmDialog(empId: number) {
     this.employeeIdToBeDeleted = empId;
     this.showConfirmationDialog = true;
+
+    // setTimeout(
+    //   () => {
+    //     debugger;
+    //     this.deleteDialogTitle = "Changed After 5 Seconds";
+    //     this._cdr.detectChanges();
+    //   }, 10000
+    // )
+
+    
+
   }
 
   confirmEmployeeDelete(confirm: boolean) {

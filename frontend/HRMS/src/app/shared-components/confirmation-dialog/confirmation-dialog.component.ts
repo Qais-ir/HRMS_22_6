@@ -13,6 +13,9 @@ export class ConfirmationDialogComponent {
 
   @Output() confirm = new EventEmitter<boolean>();
 
+  ngOnChanges(changes : any){
+    //debugger;
+  }
 
   confirmDelete(confirm : boolean){
     this.confirm.emit(confirm);
