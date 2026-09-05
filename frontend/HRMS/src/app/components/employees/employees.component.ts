@@ -34,6 +34,7 @@ export class EmployeesComponent {
    // debugger;
     this.loadPositionsList();
     this.loadEmployees();
+    this.checkRole();
   }
 
   ngAfterViewInit(){
@@ -98,7 +99,9 @@ export class EmployeesComponent {
     {value: null, name : "Select Status"},
     {value: true, name : "Active"},
     {value: false, name : "Inactive"},
-  ]
+  ];
+
+  actionButtonDisabled : boolean = false;
 
   loadSaveDialog(empId?: number) {
     this.resetForm();
@@ -355,6 +358,15 @@ export class EmployeesComponent {
 
     this.employeeIdToBeDeleted = null;
     this.showConfirmationDialog = false;
+  }
+
+  checkRole(){
+    let role = localStorage.getItem('role');
+
+    if(role?.toUpperCase() != 'ADMIN' && role?.toUpperCase() != 'HR'){
+      this.actionButtonDisabled = true;
+      this._cdr.detectChanges();
+    }
   }
 }
 

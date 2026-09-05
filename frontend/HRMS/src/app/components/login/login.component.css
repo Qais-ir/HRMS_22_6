@@ -1,0 +1,27 @@
+.main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #6c757d;
+    height: 100vh;
+}
+
+.form{
+    background-color: white;
+    margin: 0 30%;
+    height: 70vh;
+    border-radius: 13px;
+}
+
+.header{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin: 2rem 0;
+}
+
+.err-msg{
+    color: red;
+}

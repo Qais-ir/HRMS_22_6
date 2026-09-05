@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HRMS.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class DepartmentsController : ControllerBase
@@ -62,7 +63,7 @@ namespace HRMS.Controllers
             return Ok(department);
         }
 
-        //[Authorize(Roles = "Admin,HR")] // 403
+        [Authorize(Roles = "Admin,HR")] // 403
         [HttpPost]
         public IActionResult Add([FromBody] SaveDepartmentDto departmentDto)
         {
@@ -80,7 +81,7 @@ namespace HRMS.Controllers
 
             return Ok(department.Id);
         }
-
+        [Authorize(Roles = "Admin,HR")]
         [HttpPut("{id:long}")]
         public IActionResult Update(long id, [FromBody] SaveDepartmentDto departmentDto)
         {
@@ -106,7 +107,7 @@ namespace HRMS.Controllers
 
             return Ok();
         }
-
+        [Authorize(Roles = "Admin,HR")]
         [HttpDelete("{id:long}")]
         public IActionResult Delete(long id)
         {

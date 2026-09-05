@@ -12,7 +12,7 @@ using System.Security.Claims;
 namespace HRMS.Controllers
 {
     // Data Annotations : Extra Informations
-    //[Authorize]
+    [Authorize]
     [Route("api/[controller]")] // api/Employees
     [ApiController]
     public class EmployeesController : ControllerBase
@@ -75,10 +75,10 @@ namespace HRMS.Controllers
                                UserId = emp.UserId
                            };
 
-                //if (role?.ToUpper() != "ADMIN" && role?.ToUpper() != "HR")
-                //{
-                //    data = data.Where(x => x.UserId == long.Parse(userId));
-                //}
+                if (role?.ToUpper() != "ADMIN" && role?.ToUpper() != "HR")
+                {
+                    data = data.Where(x => x.UserId == long.Parse(userId));
+                }
 
                 return Ok(data);
             }
@@ -162,7 +162,7 @@ namespace HRMS.Controllers
 
 
         // Request => Body, Query Parameters
-        //[Authorize(Roles = "HR,Admin")]
+        [Authorize(Roles = "HR,Admin")]
         [HttpPost]
         public IActionResult Add(SaveEmployeeDto employeeDto)
         {
@@ -217,7 +217,7 @@ namespace HRMS.Controllers
         }
 
         // Request => Body, Query Parameters
-        //[Authorize(Roles = "HR,Admin")]
+        [Authorize(Roles = "HR,Admin")]
         [HttpPut("{id:long}")] // Resource Update
         //[HttpPatch] // Resource Update
         public IActionResult Update(long id, [FromBody] SaveEmployeeDto employeeDto)
@@ -262,7 +262,7 @@ namespace HRMS.Controllers
 
         }
 
-        //[Authorize(Roles = "HR,Admin")]
+        [Authorize(Roles = "HR,Admin")]
         [HttpDelete("{id:long}")]
         public IActionResult Delete(long id)
         {

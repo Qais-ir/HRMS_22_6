@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/router';
 // Decorator
 @Component({
   selector: 'app-root',
@@ -10,5 +10,16 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 })
 
 export class App {
+  constructor(private _router: Router){
 
+  }
+
+  showNavBar(){
+    return this._router.url !== '/login'; 
+  }
+
+  signOut(){
+    localStorage.clear();
+    this._router.navigate(['/login'])
+  }
 }
