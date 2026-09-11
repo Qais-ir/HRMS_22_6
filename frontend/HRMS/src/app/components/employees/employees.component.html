@@ -10,12 +10,13 @@
         </div>
 
         <div class="card-body">
-            <form [formGroup]="searchForm"> 
+            <form [formGroup]="searchForm">
                 <div class="row">
                     <div class="col-lg-4 col-md-4 col-sm-12">
                         <label for="employeeName"
                             class="form-label">Employee Name</label>
-                        <input type="text" class="form-control" formControlName="name"
+                        <input type="text" class="form-control"
+                            formControlName="name"
                             id="employeeName"
                             placeholder="Name">
                     </div>
@@ -24,23 +25,24 @@
                         <label for="employeePosition"
                             class="form-label">Employee Position</label>
 
-                            <select id="employeePosition" class="form-select"
-                                formControlName="positionId">
-                                @for(item of positions; track item.id){
-                                <option [ngValue]="item.id">{{item.name}}</option>
-                                }
-                            </select>
-                        
+                        <select id="employeePosition" class="form-select"
+                            formControlName="positionId">
+                            @for(item of positions; track item.id){
+                            <option [ngValue]="item.id">{{item.name}}</option>
+                            }
+                        </select>
+
                     </div>
 
                     <div class="col-lg-4 col-md-4 col-sm-12">
                         <label for="status"
                             class="form-label">Status</label>
-                         <select id="status" class="form-select"
-                                formControlName="isActive">
-                                @for(item of employeeStatus; track item.value){
-                                <option [ngValue]="item.value">{{item.name}}</option>
-                                }
+                        <select id="status" class="form-select"
+                            formControlName="isActive">
+                            @for(item of employeeStatus; track item.value){
+                            <option
+                                [ngValue]="item.value">{{item.name}}</option>
+                            }
                         </select>
                     </div>
                 </div>
@@ -99,19 +101,25 @@
                         <td>{{employee.departmentName}}</td>
                         <td>{{employee.managerName}}</td>
                         <td>
-                            <button
-                                data-bs-toggle="modal"
-                                data-bs-target="#saveEmployeeModal"
-                                type="button" class="btn btn-outline-success"
-                                (click)="loadEmployeeForm(employee.id)" [disabled]="actionButtonDisabled">
-                                <i class="bi bi-pencil-fill"></i>
-                            </button>
+                            <div class="justify-content-end">
+                                <button
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#saveEmployeeModal"
+                                    type="button"
+                                    class="btn btn-outline-success"
+                                    (click)="loadEmployeeForm(employee.id)"
+                                    [disabled]="actionButtonDisabled">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </button>
 
-                            <button type="button"
-                                class="btn btn-outline-danger ms-2"
-                                (click)="showConfirmDialog(employee.id)" [disabled]="actionButtonDisabled">
-                                <i class="bi bi-trash3-fill"></i>
-                            </button>
+                                <button type="button"
+                                    class="btn btn-outline-danger ms-2"
+                                    (click)="showConfirmDialog(employee.id)"
+                                    [disabled]="actionButtonDisabled">
+                                    <i class="bi bi-trash3-fill"></i>
+                                </button>
+                            </div>
+
                         </td>
                     </tr>
                     }
@@ -213,7 +221,8 @@
                             <select id="department" class="form-select"
                                 formControlName="departmentId">
                                 @for(item of departments; track item.id){
-                                <option [ngValue]="item.id">{{item.name}}</option>
+                                <option
+                                    [ngValue]="item.id">{{item.name}}</option>
                                 }
                             </select>
                         </div>
@@ -224,7 +233,8 @@
                             <select id="position" class="form-select"
                                 formControlName="positionId">
                                 @for(item of positions; track item.id){
-                                <option [ngValue]="item.id">{{item.name}}</option>
+                                <option
+                                    [ngValue]="item.id">{{item.name}}</option>
                                 }
                             </select>
                         </div>
@@ -235,7 +245,8 @@
                             <select id="manager" class="form-select"
                                 formControlName="managerId">
                                 @for(item of managers; track item.id){
-                                <option [ngValue]="item.id">{{item.name}}</option>
+                                <option
+                                    [ngValue]="item.id">{{item.name}}</option>
                                 }
                             </select>
                         </div>
